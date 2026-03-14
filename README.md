@@ -1,288 +1,188 @@
-# KegelTracker 🎳
+# KegelTracker
 
-Eine Flutter-App zur Erfassung und Analyse von Kegel-Trainingseinheiten (9-pin Bowling).
-
-[![Flutter Version](https://img.shields.io/badge/Flutter-3.9.2+-blue.svg)](https://flutter.dev/)
-[![Dart Version](https://img.shields.io/badge/Dart-3.9.2+-blue.svg)](https://dart.dev/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+Eine Flutter-App zur Erfassung und Analyse von Kegel-Trainingseinheiten (9-Pin Bowling). Entwickelt fuer deutschsprachige Kegler, die ihre Trainingsdaten systematisch dokumentieren und auswerten moechten.
 
 ---
 
-## 📱 Über das Projekt
+## Features
 
-KegelTracker hilft Kegelspielern dabei, ihre Trainingseinheiten systematisch zu dokumentieren und ihre Leistung zu analysieren. Die App erfasst wichtige Metriken wie "Volle" und "Abräumen" über mehrere Serien hinweg und berechnet automatisch Durchschnittswerte.
+### Trainingsverwaltung
+- Trainings mit Datum, Ort und Notizen anlegen
+- Trainings nachtraeglich bearbeiten (Datum, Ort, Notizen)
+- Chronologische Trainingshistorie mit Schnitt-Anzeige
+- Empty State mit Hinweis bei leerer Liste
 
-### ✨ Features (v1.0.0)
+### Serienerfassung
+- Bis zu 4 Serien pro Training erfassen (Volle + Abraeumen)
+- **Bidirektionale Auto-Berechnung:**
+  - Volle + Gesamt eingeben -> Abraeumen wird berechnet
+  - Volle + Abraeumen eingeben -> Gesamt wird berechnet
+- Inline-Editing: Serie antippen zum Bearbeiten, nochmal tippen zum Zuklappen
+- Serie entfernen per Long-Press mit Bestaetigungsdialog
+- One Active Form Rule: immer nur ein Formular gleichzeitig sichtbar
 
-- ✅ **Trainingsverwaltung:** Neue Trainings mit Datum, Ort und Notizen anlegen
-- ✅ **Serienerfassung:** Bis zu 4 Serien pro Training (Volle + Abräumen)
-- ✅ **Automatische Berechnungen:** Gesamt pro Serie und Durchschnitt pro Training
-- ✅ **Übersichtliche Liste:** Chronologische Darstellung aller Trainings
-- ✅ **Detailansicht:** Vollständige Breakdown aller Serien
-- ✅ **Material Design 3:** Modernes UI mit Light/Dark Mode
-- ✅ **Deutsche Lokalisierung:** DD.MM.YYYY Format und deutsche Beschriftungen
+### Statistiken
+- Gesamtholz und Schnitt pro Training (SummaryBar)
+- Schnitt-Anzeige in der Trainingsliste
 
-### 🚧 In Entwicklung
-
-- ⏳ **Datenpersistenz:** SQLite/Hive Integration (v1.1)
-- ⏳ **Bearbeiten & Löschen:** Trainings nachträglich ändern
-- ⏳ **Statistiken:** Grafische Auswertungen und Trends
-- ⏳ **Suche & Filter:** Trainings nach Kriterien filtern
-- ⏳ **Export:** CSV/PDF Export-Funktionen
+### Technisch
+- Persistente Speicherung mit SQLite (sqflite)
+- State Management mit Riverpod 3.x (Notifier Pattern)
+- Material Design 3 mit Light/Dark Mode
+- Deutsches Datumsformat (DD.MM.YYYY)
+- Accessibility-Labels fuer Screenreader
+- Reduce-Motion-Unterstuetzung fuer Animationen
 
 ---
 
-## 🚀 Quick Start
+## Voraussetzungen
 
-### Voraussetzungen
+- Flutter SDK >= 3.9.2
+- Dart SDK >= 3.9.2
+- Android Studio oder VS Code mit Flutter-Plugin
 
-- **Flutter SDK:** >= 3.9.2
-- **Dart SDK:** >= 3.9.2
-- **Android Studio** / **VS Code** mit Flutter-Plugin
-- **Git**
-
-### Installation
-
-1. **Repository klonen:**
-   ```bash
-   git clone https://github.com/yourusername/kegeltracker.git
-   cd kegeltracker
-   ```
-
-2. **Dependencies installieren:**
-   ```bash
-   flutter pub get
-   ```
-
-3. **App starten:**
-   ```bash
-   # Verfügbare Geräte anzeigen
-   flutter devices
-
-   # App auf einem Gerät starten
-   flutter run
-
-   # Für Chrome (Web)
-   flutter run -d chrome
-
-   # Für Windows Desktop
-   flutter run -d windows
-   ```
-
-### Schnellstart ohne Installation
+## Installation und Start
 
 ```bash
-# Direktes Starten auf verbundenem Gerät
-flutter pub get && flutter run
+git clone <repo-url>
+cd kegeltracker
+flutter pub get
+flutter run
+```
+
+Weitere Startoptionen:
+```bash
+flutter run -d chrome      # Web
+flutter run -d windows      # Windows Desktop
+flutter run -d <device-id>  # Bestimmtes Geraet
 ```
 
 ---
 
-## 📸 Screenshots
-
-<!-- TODO: Screenshots hinzufügen -->
-
-| Home Screen | Neues Training | Training Details |
-|-------------|----------------|------------------|
-| ![Home](docs/screenshots/home.png) | ![New](docs/screenshots/new_training.png) | ![Details](docs/screenshots/details.png) |
-
----
-
-## 🏗️ Projektstruktur
+## Projektstruktur
 
 ```
-kegeltracker/
-├── lib/
-│   ├── main.dart                      # App Entry Point
-│   ├── models/                        # Datenmodelle
-│   │   ├── training.dart              # Training Entity
-│   │   └── serie.dart                 # Serie Value Object
-│   └── screens/                       # UI Screens
-│       ├── home_screen.dart           # Trainingsübersicht
-│       ├── new_training_screen.dart   # Training erfassen
-│       └── training_detail_screen.dart # Detailansicht
-├── android/                           # Android-Konfiguration
-├── ios/                               # iOS-Konfiguration
-├── test/                              # Tests
-├── docs/                              # Dokumentation & Screenshots
-│   ├── prd.md                         # Product Requirements Document
-│   ├── ARCHITECTURE.md                # Technische Architektur
-│   ├── CHANGELOG.md                   # Versionshistorie
-│   └── CONTRIBUTING.md                # Contribution Guidelines
-└── README.md                          # Dieses Dokument
+lib/
+  main.dart                          # App-Konfiguration, Theme, Routing
+  models/
+    serie.dart                       # Serie Value Object (Volle, Abraeumen, Gesamt)
+    training.dart                    # Training Entity (Datum, Ort, Serien, Notizen)
+  repositories/
+    training_repository.dart         # Abstrakte Repository-Schnittstelle
+    sqlite_training_repository.dart  # SQLite-Implementierung mit sqflite
+  providers/
+    training_provider.dart           # Riverpod Notifier fuer Trainings-State
+  screens/
+    home_screen.dart                 # Trainingsliste mit FAB
+    new_training_screen.dart         # Neues Training anlegen
+    training_detail_screen.dart      # Detailansicht mit Serien-Editing
+    edit_training_screen.dart        # Training-Metadaten bearbeiten
+  widgets/
+    series_input_form.dart           # Formular fuer Serien (Create + Edit Mode)
+    series_row.dart                  # Kompakte Serienanzeige mit Expand/Collapse
+    summary_bar.dart                 # Gesamtholz + Schnitt Anzeige
+    empty_state_view.dart            # Platzhalter bei leerer Liste
+
+test/
+  models/                            # Unit Tests fuer Datenmodelle
+  repositories/                      # Mock-Repository fuer Tests
+  providers/                         # Provider-Tests
+  screens/                           # Widget Tests fuer alle Screens
+  widgets/                           # Widget Tests fuer wiederverwendbare Widgets
 ```
 
-Mehr Details: siehe [ARCHITECTURE.md](docs/ARCHITECTURE.md)
+### Architektur
+
+```
+UI (Screens/Widgets)
+       |
+   Riverpod Provider (TrainingNotifier)
+       |
+   Repository (TrainingRepository)
+       |
+   SQLite (sqflite)
+```
+
+- **Models** sind immutable mit `const` Constructors
+- **Repository Pattern** mit abstrakter Schnittstelle fuer Testbarkeit
+- **Notifier Pattern** (Riverpod 3.x) - `build()` laedt initial, State-Aenderungen ueber Methoden
+- **Separation of Concerns**: UI kennt nur Provider, Provider kennt nur Repository
 
 ---
 
-## 🛠️ Technologie-Stack
+## Technologie-Stack
 
-| Komponente | Technologie |
-|------------|-------------|
-| **Framework** | Flutter 3.9.2+ |
-| **Sprache** | Dart 3.9.2+ |
-| **UI** | Material Design 3 |
-| **State Management** | StatefulWidget (MVP) |
-| **ID-Generierung** | uuid ^4.5.1 |
-| **Linting** | flutter_lints ^5.0.0 |
-
-Geplant für v1.1+:
-- **Database:** SQLite / Hive
-- **State Management:** Provider / Riverpod
-- **Charts:** fl_chart
+| Komponente | Technologie | Version |
+|---|---|---|
+| Framework | Flutter | >= 3.9.2 |
+| Sprache | Dart | >= 3.9.2 |
+| UI | Material Design 3 | - |
+| State Management | flutter_riverpod | ^3.0.0 |
+| Datenbank | sqflite | ^2.4.2 |
+| Dateipfade | path_provider | ^2.1.5 |
+| ID-Generierung | uuid | ^4.5.1 |
+| Linting | flutter_lints | ^5.0.0 |
 
 ---
 
-## 📖 Dokumentation
+## Entwicklung
 
-- **[PRD](docs/prd.md)** - Product Requirements Document
-- **[ARCHITECTURE](docs/ARCHITECTURE.md)** - Technische Architektur & Design Decisions
-- **[CHANGELOG](docs/CHANGELOG.md)** - Versionshistorie
-- **[CONTRIBUTING](docs/CONTRIBUTING.md)** - Contribution Guidelines & Code Conventions
-
----
-
-## 🧪 Testing
+### Code-Qualitaet
 
 ```bash
-# Unit Tests ausführen
-flutter test
-
-# Spezifischen Test ausführen
-flutter test test/models/training_test.dart
-
-# Test Coverage generieren
-flutter test --coverage
-
-# Coverage anzeigen (lcov erforderlich)
-genhtml coverage/lcov.info -o coverage/html
+flutter format .        # Code formatieren
+flutter analyze         # Linting pruefen
+dart fix --apply        # Auto-Fixes anwenden
 ```
 
-**Aktueller Status:** Tests werden in v1.1 hinzugefügt
-
----
-
-## 🔧 Entwicklung
-
-### Code formatieren
+### Tests
 
 ```bash
-# Alle Dart-Dateien formatieren
-flutter format .
-
-# Spezifische Datei
-flutter format lib/main.dart
+flutter test                              # Alle Tests
+flutter test test/models/                 # Nur Model-Tests
+flutter test test/widgets/                # Nur Widget-Tests
+flutter test --coverage                   # Mit Coverage-Report
 ```
 
-### Linting
+### Build
 
 ```bash
-# Analyse ausführen
-flutter analyze
-
-# Mit Auto-Fix
-dart fix --apply
-```
-
-### Build erstellen
-
-```bash
-# Android APK (Debug)
-flutter build apk --debug
-
-# Android APK (Release)
-flutter build apk --release
-
-# iOS (nur auf macOS)
-flutter build ios --release
-
-# Windows Desktop
-flutter build windows
+flutter build apk --debug      # Android Debug
+flutter build apk --release    # Android Release
+flutter build windows           # Windows Desktop
 ```
 
 ---
 
-## 🗺️ Roadmap
+## Kegelterminologie
 
-### v1.1.0 - Foundation (Q2 2026)
-- [ ] SQLite/Hive Integration
-- [ ] Bearbeiten & Löschen von Trainings
-- [ ] Unit Tests (80% Coverage)
-- [ ] Integration Tests
-- [ ] Error Handling & Logging
+| Begriff | Bedeutung |
+|---|---|
+| **Volle** | Wurf auf alle 9 aufgestellten Kegel |
+| **Abraeumen** | Wurf auf die stehen gebliebenen Kegel |
+| **Gesamt** | Volle + Abraeumen einer Serie |
+| **Serie** | Ein Durchgang im Training (1-4 pro Training) |
+| **Schnitt** | Durchschnitt aller Serien-Gesamt-Werte |
+| **Holz** | Umgangssprachlich fuer Kegel (z.B. "128 Holz") |
 
-### v1.2.0 - Enhancement (Q3 2026)
-- [ ] Statistik-Dashboard
-- [ ] Grafische Auswertungen (Charts)
-- [ ] Suche & Filterung
-- [ ] Performance-Optimierungen
+### Wertebereiche
 
-### v2.0.0 - Expansion (Q4 2026)
-- [ ] Cloud-Backup & Sync (Firebase)
-- [ ] Multi-Device-Support
-- [ ] Export-Funktionen (CSV, PDF)
-- [ ] Social Sharing
-
-Vollständige Roadmap: siehe [prd.md](docs/prd.md#8-roadmap--zukünftige-features)
+- Volle: 0-135
+- Abraeumen: 0-135
+- Gesamt: 0-270 (= Volle + Abraeumen)
+- Max. 4 Serien pro Training
 
 ---
 
-## 🤝 Contributing
+## Dokumentation
 
-Beiträge sind willkommen! Bitte lies die [CONTRIBUTING.md](docs/CONTRIBUTING.md) für Details zum Entwicklungsprozess und Code-Konventionen.
-
-### Schnell-Guide
-
-1. Fork das Repository
-2. Erstelle einen Feature-Branch (`git checkout -b feature/AmazingFeature`)
-3. Committe deine Änderungen (`git commit -m 'feat: add amazing feature'`)
-4. Pushe zum Branch (`git push origin feature/AmazingFeature`)
-5. Erstelle einen Pull Request
+- [Product Requirements (PRD)](docs/prd.md)
+- [Architektur-Entscheidungen](docs/ARCHITECTURE.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Contributing Guide](docs/CONTRIBUTING.md)
 
 ---
 
-## 📜 Lizenz
+## Status
 
-Dieses Projekt ist lizenziert unter der MIT License - siehe [LICENSE](LICENSE) für Details.
-
----
-
-## 👨‍💻 Autor
-
-**Dein Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
-
----
-
-## 🙏 Danksagungen
-
-- Flutter Team für das großartige Framework
-- Material Design Team für das Design System
-- Alle Contributors die zum Projekt beitragen
-
----
-
-## 📞 Support
-
-- **Bug Reports:** [GitHub Issues](https://github.com/yourusername/kegeltracker/issues)
-- **Feature Requests:** [GitHub Discussions](https://github.com/yourusername/kegeltracker/discussions)
-- **Dokumentation:** Siehe [docs/](docs/)
-
----
-
-## 📊 Projekt-Status
-
-![GitHub last commit](https://img.shields.io/github/last-commit/yourusername/kegeltracker)
-![GitHub issues](https://img.shields.io/github/issues/yourusername/kegeltracker)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/yourusername/kegeltracker)
-
-**Aktueller Status:** 🚧 In aktiver Entwicklung (MVP)
-
-**Version:** 1.0.0
-**Release Date:** 28.02.2026
-
----
-
-<p align="center">Made with ❤️ and Flutter</p>
+In aktiver Entwicklung. Aktuelle Version: v1.1 (Persistenz + Editing).
