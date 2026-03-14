@@ -43,3 +43,19 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Node
+node_modules/
+package-lock.json
+package.json
+
+# Claude Code
+.claude/
+
+# BMAD
+_bmad/
+_bmad-output/
+.bmad.md
+
+# Flutter plugin registrant (auto-generated)
+**/Flutter/GeneratedPluginRegistrant.swift

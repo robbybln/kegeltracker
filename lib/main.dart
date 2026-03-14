@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'screens/home_screen.dart';
-import 'screens/new_training_screen.dart';
 
 void main() {
-  runApp(const KegelTrackerApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+  runApp(const ProviderScope(child: KegelTrackerApp()));
 }
 
 class KegelTrackerApp extends StatelessWidget {
@@ -12,12 +19,12 @@ class KegelTrackerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lightScheme = ColorScheme.fromSeed(
-      seedColor: Colors.green,
+      seedColor: Colors.red,
       brightness: Brightness.light,
     );
 
     final darkScheme = ColorScheme.fromSeed(
-      seedColor: Colors.green,
+      seedColor: Colors.red,
       brightness: Brightness.dark,
     );
 
@@ -34,11 +41,7 @@ class KegelTrackerApp extends StatelessWidget {
       // Automatisch: nimm, was das Gerät eingestellt hat
       themeMode: ThemeMode.system,
 
-      initialRoute: '/',
-      routes: {
-        '/': (ctx) => const HomeScreen(),
-        '/new': (ctx) => const NewTrainingScreen(),
-      },
+      home: const HomeScreen(),
     );
   }
 }
